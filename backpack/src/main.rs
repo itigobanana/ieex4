@@ -1,8 +1,24 @@
 /*
 18
 45
-4 8 3 5 9 2 3 1 5 2 4 2 7 10 3 13 11 8
-6 12 4 3 7 1 3 2 7 3 4 2 10 13 5 16 14 9
+4 6
+8 12
+3 4
+5 3
+9 7
+2 1
+3 3
+1 2
+5 7
+2 3
+4 4
+2 2
+7 10
+10 13
+3 5
+13 16
+11 14
+8 9
  */
 
 use proconio::input;
@@ -13,8 +29,7 @@ fn main(){
     input!{
         n: usize,
         capa: usize,
-        capacity: [usize; n],
-        price: [usize; n],
+        items: [(usize, usize); n],
     }
 
     let mut max_price = 0;
@@ -24,8 +39,8 @@ fn main(){
         let mut sum_capa = 0;
         for i in 0..n{
             if (bit >> i) & 1 == 1{
-                sum_price += price[i];
-                sum_capa += capacity[i];
+                sum_price += items[i].1;
+                sum_capa += items[i].0;
             }
         }
         if sum_capa <= capa{
