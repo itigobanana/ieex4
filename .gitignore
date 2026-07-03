@@ -1,0 +1,9 @@
+# LaTeXの不要な生成物
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.dvi
+*.out
+*.toc
