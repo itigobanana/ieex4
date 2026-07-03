@@ -1,0 +1,143 @@
+\documentclass[a4paper,12pt,titlepage]{jsarticle}
+
+\usepackage{graphicx}
+\usepackage[dvipdfmx]{color}
+\usepackage{graphicx}
+\usepackage{amsmath, amssymb}
+\usepackage{bm}
+\usepackage{siunitx}
+\usepackage{geometry}
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage{url}
+\usepackage{listings}
+\usepackage{listingsutf8}
+\usepackage{adjustbox}
+
+% 余白設定
+\geometry{left=25mm, right=25mm, top=25mm, bottom=25mm}
+\setstretch{1.3}
+
+\begin{document}
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    
+    % --- 実験テーマ名 ---
+    {\Huge \textbf{知能情報演習}} \\
+    \vspace{0.5cm}
+    {\LARGE \textbf{テーマ：数理計画法}} \\
+    
+    \vspace{3cm}
+    
+    % --- 提出情報・表形式 ---
+    {\large
+    \begin{tabular}{ll}
+        \textbf{担当教員} &  宮里 智樹 先生 \\
+        [0.5cm]
+        \textbf{学籍番号} & 255718F \\
+        [0.3cm]
+        \textbf{氏名}     & 平良 結 \\
+        [0.8cm]
+        \textbf{実験日}   & 2026年 7月 3日 \\
+        [0.3cm]
+        \textbf{提出期限} & 2026年 7月 10日 \\
+        [0.3cm]
+        \textbf{提出日}   & \today \\  % \today を使うとコンパイルした日の日付が自動で入ります
+    \end{tabular}
+    }
+    
+    \vfill
+    
+    % 下部の余白調整
+    \vspace{1cm}
+\end{titlepage}
+
+\tableofcontents
+\clearpage
+
+\clearpage
+
+入力はListing \ref{入力例} のようにする。Listing \ref{入力例} において、１行目は品物の個数(n)、２行目はナップサックの容量(capa)、３行目以降は、容量i, 値段i (0≦i≦n-1)としている。
+atcoder風に、いろいろな数字を受け取れるようにしてある。
+
+\lstinputlisting[
+  numbers=left,
+  breaklines=true,
+  frame=single,
+  basicstyle=\ttfamily\footnotesize,
+  lineskip=-1pt,
+  caption=入力例,
+  captionpos=b,  
+  label={入力例}
+]{backpack/src/入力例.txt}
+
+
+\clearpage
+
+\section{(課題1) bit全探索}
+
+
+言語はrustを用いた。C++と並ぶほど実行速度が速く、メモリ安全性に優れている。for文の書き方（pythonにおいてrange(n)の部分を0..nと表現するところがコロコロしていて可愛い）や、マクロを”!”で表現するのが可愛いと思い、最近練習を始めた。
+
+まずはナップサック問題を総当たり方で解く。for文を何重にも回すことでも求められるが、実装が難しいため、bit全探索を用いる。bit全探索は、二進数の0,1を用いて、どの要素は使わない(0)、どの要素は使う(1)と、0と1で判断することができ、どんな桁数でも解決できる。\\
+
+\lstinputlisting[
+  numbers=left,
+  breaklines=true,
+  frame=single,
+  basicstyle=\ttfamily\footnotesize,
+  lineskip=-1pt,
+  caption=bit探索,
+  captionpos=b,  
+  label={bit探索}
+]{backpack/src/bin/zentansaaku.rs}
+
+for文を2のn乗通りの全組み合わせについてループを回し、それぞれの数字について、bit探索をする。16行目の 「(bit ＞＞ i) \& 1 == 1」は、0から2のn乗までの数値を右に $i$ ビットシフトし、その一桁目が1の時のみに、金額を足したり、ナップサックに容量を追加する。合計容量がナップサックの容量以下であり、かつ合計金額の最も多かった時の合計金額を、最後に出力する。
+
+\clearpage
+
+
+\section{(課題2) 動的計画法}
+
+bit全探索によってナップサック問題を解くことができたが、n=20を超えたあたりから、実行時間が長くなっていることを実感できた。計算量を抑えることで、実行時間を短くするたえに、再帰関数による探索を実装した。
+
+\lstinputlisting[
+  numbers=left,
+  breaklines=true,
+  frame=single,
+  basicstyle=\ttfamily\footnotesize,
+  lineskip=-1pt,
+  caption=動的計画法,
+  captionpos=b,  
+  label={動的計画法}
+]{backpack/src/bin/dp.rs}
+
+このコードは、品物を「選ぶか・選ばないか」の2パターンに分岐しながら、得られる最大の価値を探していく再帰関数である。
+途中で「i番目の品物で重さがどのくらい」という状況の計算結果をメモに記録しておいて、同じ状況が来たらメモを見て計算をスキップする仕組みになっている。
+これによって無駄な重複計算が省けるので、品数が増えても計算量が爆発せず一瞬で答えが出るようになる。
+
+
+また、表\ref{tab:sample_basic} より、実行時間の差が明らかである。アルゴリズムの重要性が感じられる。
+
+\begin{table}[htbp]
+  \centering
+  \caption{n = 30 の時の実行結果と実行時間の比較}
+  \label{tab:sample_basic}
+  \begin{tabular}{|l|c|r|} \hline
+    方法 & 実行結果 & 実行時間  \\ \hline \hline
+    bit全探索 & 1056 & 約 49668 ms \\ \hline
+    再帰関数による探索 & 1056 & 約 0 ms  \\ \hline
+  \end{tabular}
+\end{table}
+
+\section{実験結果・考察}
+
+全探索（bit全探索）と再帰関数による探索では、実行時間に大きく差があった。計算量は、bit全探索では$O(n \cdot 2^n)$、再帰関数による全探索ではO(N×最大容量)であり、bit全探索は指数時間なのでNが大きくなるほど、爆発的に計算量が大きくなる。
+このような複雑な問題でも適切なアルゴリズムを用いると、計算量がかなり押さえられる。日常生活の中でもカーナビなどで利用され、非常に身近な考え方である。
+
+
+
+
+
+\end{document}

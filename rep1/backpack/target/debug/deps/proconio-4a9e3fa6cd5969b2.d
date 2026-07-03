@@ -1,0 +1,10 @@
+/Users/yuitaira/class/ieex4/rep1/backpack/target/debug/deps/proconio-4a9e3fa6cd5969b2.d: /Users/yuitaira/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/proconio-0.5.0/src/lib.rs /Users/yuitaira/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/proconio-0.5.0/src/marker.rs /Users/yuitaira/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/proconio-0.5.0/src/source/mod.rs /Users/yuitaira/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/proconio-0.5.0/src/source/line.rs /Users/yuitaira/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/proconio-0.5.0/src/source/once.rs /Users/yuitaira/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/proconio-0.5.0/src/source/tokens.rs
+
+/Users/yuitaira/class/ieex4/rep1/backpack/target/debug/deps/libproconio-4a9e3fa6cd5969b2.rmeta: /Users/yuitaira/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/proconio-0.5.0/src/lib.rs /Users/yuitaira/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/proconio-0.5.0/src/marker.rs /Users/yuitaira/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/proconio-0.5.0/src/source/mod.rs /Users/yuitaira/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/proconio-0.5.0/src/source/line.rs /Users/yuitaira/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/proconio-0.5.0/src/source/once.rs /Users/yuitaira/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/proconio-0.5.0/src/source/tokens.rs
+
+/Users/yuitaira/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/proconio-0.5.0/src/lib.rs:
+/Users/yuitaira/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/proconio-0.5.0/src/marker.rs:
+/Users/yuitaira/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/proconio-0.5.0/src/source/mod.rs:
+/Users/yuitaira/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/proconio-0.5.0/src/source/line.rs:
+/Users/yuitaira/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/proconio-0.5.0/src/source/once.rs:
+/Users/yuitaira/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/proconio-0.5.0/src/source/tokens.rs:
